@@ -1,0 +1,46 @@
+[project]
+name = "prism-mcp"
+version = "0.1.0"
+description = "Optimal context selection for AI coding agents, powered by Graphify knowledge graphs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Prism" }]
+dependencies = [
+    "mcp[cli]>=1.2",
+    "networkx>=3.2",
+    "sentence-transformers>=2.7",
+    "tiktoken>=0.7",
+    "pydantic>=2.6",
+    "typer>=0.12",
+    "rich>=13.7",
+    "gitpython>=3.1",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+prism = "prism.cli.main:app"
+prism-mcp = "prism.mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prism"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

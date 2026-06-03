@@ -1,0 +1,23 @@
+{
+  "_comment": "Merge the 'prism' entry into your MCP client config, then restart the client. Claude Desktop: %APPDATA%\\Claude\\claude_desktop_config.json (Windows) or ~/Library/Application Support/Claude/claude_desktop_config.json (macOS). Replace the placeholder paths. TIP: run `python scripts/init.py <your-repo>` to generate this block automatically.",
+  "mcpServers": {
+    "prism": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/prism",
+        "run",
+        "python",
+        "-m",
+        "prism.mcp.server"
+      ],
+      "env": {
+        "PRISM_GRAPH": "/ABSOLUTE/PATH/TO/your-repo/graphify-out/graph.json",
+        "PRISM_REPO_ROOT": "/ABSOLUTE/PATH/TO/your-repo",
+        "PRISM_BUDGET": "4000",
+        "TRANSFORMERS_OFFLINE": "1",
+        "HF_HUB_DISABLE_SYMLINKS_WARNING": "1"
+      }
+    }
+  }
+}
